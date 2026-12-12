@@ -1,0 +1,74 @@
+/* Honeyworks Arcade: mechanical honey lines, physical dials, and distinct reel silhouettes. */
+.resort-bar{border-color:#c5925370;background:linear-gradient(90deg,#15241e,#1f2418 40%,#13201c)}
+.resort-tag{color:#dcb37b;text-shadow:0 0 14px #f6a62e64}
+.masthead-aside img{content:url('./assets/honeypunk/tubes.webp');width:147px;height:39px;}
+.masthead h1 em{color:#eeac57;text-shadow:0 0 22px #e6995360}
+.meters{background:linear-gradient(140deg,#39312a,#22362b 43%,#142823);border-color:#d2a368;box-shadow:inset 0 1px #f3c4778a,inset 0 0 16px #33211a,0 0 22px #ffbc3c1c}
+.meter::after{content:"";height:3px;position:absolute;bottom:5px;left:13%;right:9%;border:1px solid #b4844f72;border-radius:9px;background:linear-gradient(90deg,#2e1d10,#cf8139bb 31%,#f6c875e0 58%,#4d291c);box-shadow:0 0 9px #e3a2562d}
+.machine{background:radial-gradient(ellipse at 30% 30%,#3d3021,#21251b 57%,#1d251c),linear-gradient(#221912,#332b1d);border-color:#e1a977;box-shadow:0 24px 68px #000a,inset 0 0 0 4px #795336,inset 0 0 0 6px #34241a,inset 0 0 0 9px #ae844c,inset 0 0 36px #0c1011}
+.machine::before{content:"";position:absolute;z-index:0;right:5px;top:16%;height:63%;width:5px;border:1px solid #c9934f78;border-radius:15px;background:linear-gradient(90deg,#3a2516,#eab666a5,#543819);box-shadow:0 0 7px #f09c4080;pointer-events:none}
+.cabinet-label img{content:url('./assets/honeypunk/tubes.webp');width:clamp(70px,10vw,144px);height:26px}
+.honey-rail img{content:url('./assets/honeypunk/gauge.webp');width:48px;height:45px;}
+.honey-rail #honey-mult:not(:empty){text-shadow:0 0 11px #ffb63556}
+.reels .cell{border-color:#d6ab685d;background:linear-gradient(0deg,#0b130fe0,#10110f29 63%,#49331f45),var(--plate,url('./assets/hardware/plate-forest.webp')) center/cover;border-radius:4px}
+.reels .cell[data-type=wild]{background-color:#134444;border-color:#68bdbf;box-shadow:inset 0 0 14px #25babe48}
+.reels .cell[data-type=clover]{background-color:#21472a;border-color:#6aa666;box-shadow:inset 0 0 12px #2dba5545}
+.reels .cell[data-type=super]{background-color:#5e3d22;border-color:#dcab60;box-shadow:inset 0 0 14px #e1983782}
+.reels .cell[data-type=wild]::after,.reels .cell[data-type=clover]::after,.reels .cell[data-type=super]::after{position:absolute;right:3px;bottom:2px;font-size:.57rem;letter-spacing:.085em;font-weight:850;color:#ffead0;padding:2px 3px;background:#101814e6;border-radius:3px}
+.reels .cell[data-type=wild]::after{content:"WILD";color:#9cf4e5}.reels .cell[data-type=clover]::after{content:"CLOVER";color:#b7f2a7}.reels .cell[data-type=super]::after{content:"SUPER";color:#ffe3a2}
+.cub-actions button,.den-supplies button,.deck-utility button{transition:filter .2s,background-color .2s,box-shadow .2s}
+.cub-actions button,.cub-prompts button,.cub-visit button,.den-supplies button{background:linear-gradient(160deg,#373022,#1a271e 66%);border-color:#ad7d508f;}
+.cub-actions button:hover:enabled,.den-supplies button:hover:enabled{box-shadow:inset 0 0 0 1px #f7b65eaa,0 0 12px #e5a74922}
+.cub-actions button.feed{background:linear-gradient(160deg,#edba70,#936030 72%);}
+.den-supplies{display:grid;grid-template-columns:1fr 1fr;gap:5px;color:#e3be91;border-top:1px solid #b182505c;padding-top:5px}
+.den-supplies>span{grid-column:1/-1;font:700 .64rem var(--sans);letter-spacing:.12em;color:#c8a780}
+.den-supplies button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:39px;border:1px solid #ae8354b2;border-radius:15px;padding:3px 6px;color:#f5deb7;font-size:.82rem}
+.den-supplies img{width:27px;height:27px;object-fit:contain}
+.dialog-mark img{content:url('./assets/honeypunk/gauge.webp')}
+dialog .dialog-top{background:linear-gradient(125deg,#382e24,#1e2b25 70%);border-bottom-color:#d3a665}
+dialog .dialog-top::after{content:"";display:block;position:absolute;pointer-events:none;bottom:-4px;height:7px;left:15%;right:15%;border-radius:20px;background:linear-gradient(#694924,#f4b668,#6c4523);z-index:-1}
+dialog button:not(#close-dialog){background:linear-gradient(145deg,#49392a,#26372d);border-color:#a98356c5}
+.win-shade #win-panel{isolation:isolate;background:radial-gradient(ellipse,#1f3524,#18221b);border:2px solid #c59350;border-radius:24px;box-shadow:0 14px 70px #000c,inset 0 0 0 3px #5f4026;position:relative;overflow:hidden;padding:clamp(12px,2.5vw,32px) 15% clamp(15px,2vw,25px);}
+.win-shade #win-panel::before{content:"";position:absolute;pointer-events:none;z-index:-1;inset:0;background:url('./assets/honeypunk/award.webp') center/contain no-repeat;}
+.win-shade #win-panel #win-tag{margin:4px 0 0;color:#ffd895;text-shadow:0 2px #392409;font-weight:850;}
+.win-shade #win-panel .win-icon{margin:0 auto;height:57px;width:83px;}
+.win-shade #win-panel .win-icon img{width:100%;height:100%;object-fit:contain}
+.win-shade #win-panel[data-tone=bonus] .win-icon img{content:url('./assets/honeypunk/gauge.webp')}
+.win-shade #win-panel[data-tone=win] .win-icon img{content:url('./assets/honeypunk/tubes.webp')}
+.win-shade #win-panel[data-tone=grand] .win-icon{height:81px;width:126px;}
+.win-shade #win-detail{font-size:.84rem;color:#ffdfab;margin:.2rem auto .55rem;text-shadow:0 1px 3px #132723}
+.win-shade #win-number{line-height:1;font-size:clamp(2.15rem,5vw,4.9rem);text-shadow:0 0 21px #f8a5339b,0 3px #32250e}
+.win-shade #win-panel button{border:1px solid #d9ad65;background:linear-gradient(#57432b,#2b3a2b);color:#ffe0a5;margin:0;padding:.39rem .9rem;min-width:80px}
+@media(max-width:740px){
+ .meter::after{left:10%;right:10%;bottom:3px}
+ .win-shade #win-panel{padding-inline:9%}
+ .win-shade #win-panel .win-icon{height:43px}
+ .den-supplies img{width:24px;height:24px}
+}
+@media(max-width:420px){
+ .honey-rail img{width:29px;height:29px}
+ .reels .cell[data-type=wild]::after,.reels .cell[data-type=clover]::after,.reels .cell[data-type=super]::after{font-size:.49rem;letter-spacing:0}
+ .cabinet-label img{height:17px}
+}
+/* Brass framing is a native-aspect layer; content sits inside its opening, not across the gauge. */
+.win-shade #win-panel,.win-shade #win-panel.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:min(91vw,555px);min-height:345px;padding:76px clamp(35px,8vw,110px) 43px}
+.win-shade #win-panel #win-tag{margin:0;font-size:clamp(.79rem,1.4vw,1.1rem);max-width:100%;line-height:1.05}
+.win-shade #win-panel #win-detail{max-width:28ch;line-height:1.26;min-width:0;margin:.3rem 0 .36rem}
+.win-shade #win-panel .win-icon{display:none}
+.win-shade #win-panel[data-tone=bonus] .win-icon,.win-shade #win-panel[data-tone=grand] .win-icon{display:block;order:-1;max-height:43px;margin:0}
+.win-shade #win-panel[data-tone=grand] #win-number{font-size:clamp(2.1rem,5vw,4.05rem)}
+@media(max-width:600px){.win-shade #win-panel,.win-shade #win-panel.big{min-height:280px;padding:54px clamp(28px,9vw,55px) 40px}.win-shade #win-panel #win-detail{font-size:.75rem}}
+/* Pressure can overrun the brass gauge without overflowing the number or the cabinet. */
+#custom-stake{display:inline-block;margin:.42rem 0 0;border:0;border-bottom:1px solid #cd9f6378;border-radius:0;background:none;color:#ffdb9e;font-size:.77rem;letter-spacing:.035em;padding:.18rem .35rem;max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#custom-stake[aria-pressed=true]{background:#aa754437;color:#ffe5ac}
+.quantity-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .55rem;align-items:end;margin:10px 0 18px}
+.quantity-form label{grid-column:1/-1;font-weight:700;color:#f7d79c}
+.quantity-form input{width:100%;min-width:0;color:#ffe9ba;background:#18271b;border:1px solid #947742;border-radius:7px;padding:.66rem .57rem;font:1rem var(--sans)}
+.quantity-error{grid-column:1/-1;color:#ffba8e;margin:.2rem 0!important;min-height:1.26em}
+.honey-rail.over-pressure{background:linear-gradient(90deg,#fbbb281f,transparent 86%);border-color:#dfb26e}
+.honey-rail.over-pressure #honey-mult{color:#ffda9b;text-shadow:0 0 17px #ffa73196}
+.honey-rail #honey-mult{font-size:clamp(1.35rem,2vw,1.92rem);flex:0 1 auto;white-space:normal;overflow-wrap:anywhere}
+#exact-totals{margin-inline:4px}
+dialog table td{overflow-wrap:anywhere}
+.win-shade #win-panel.absurd #win-number{font-size:clamp(1.75rem,4.1vw,3.6rem);color:#ffdc8b;letter-spacing:.03em;text-shadow:0 0 22px #ff9a23,0 3px #3a200e}
+@media(max-width:520px){.honey-rail #honey-mult{font-size:1.36rem}.honey-rail #paid-streak{max-width:67px;white-space:normal;font-size:.65rem}}

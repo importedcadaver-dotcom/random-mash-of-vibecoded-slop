@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gilded Grizzly · Math notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141f18;color:#f4e1c5;font:1rem/1.6 system-ui,sans-serif}main{max-width:840px;margin:auto;padding:2rem 1rem 4rem}a{color:#f3c783}h1,h2{font-family:Georgia,serif;color:#f9d393;line-height:1.1}h1{font-size:clamp(2.15rem,5vw,3.25rem)}h2{font-size:1.48rem;margin-top:1.8rem}.eyebrow{font-size:.81rem;color:#d9b393;letter-spacing:.14em}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;border-bottom:1px solid #876343;padding:.55rem .43rem}td:nth-child(2){font-variant-numeric:tabular-nums}code{background:#342b20;padding:.15rem .3rem}
+</style>
+<main><p><strong>Honeypunk base model:</strong> The figures below do not include the Honey Run boost, installed workshop parts, Charged Spins, saved cheats, or practice boards. Honey Run doesn’t alter symbol or jackpot odds; it adds to paid pattern credits only. Every fed drop adds an uncapped 0.25×. Any nonzero paid return keeps the run; only a zero-credit paid board ends it. A Clover drop alone is not a paid return.</p>
+<a href="./">Back to the cabinet</a><p class="eyebrow">PLAY CREDITS ONLY · PROPOSED MATH</p>
+<h1>Gilded Grizzly math sheet</h1>
+<p>Each paid board draws 15 independent symbols. The same cell weights apply to all stakes. Free Spins use a separate set of symbol weights in the same bonus. They cannot retrigger Honey Pots. Open <strong>Math sheet</strong> in the cabinet to see the cell weights.</p>
+<table><thead><tr><th>Measure</th><th>Model result</th></tr></thead><tbody>
+<tr><td>Paid boards with a matching shape</td><td>28.63%</td></tr>
+<tr><td>Honey Pot trigger chance</td><td>0.5674% (about 1 in 176 paid boards)</td></tr>
+<tr><td>Average Free Spins run</td><td>19.44 spins</td></tr>
+<tr><td>All 15 symbols identical (paid board)</td><td>About 1 in 20.86 billion</td></tr>
+<tr><td>Estimated long-run gross return</td><td>95.41%</td></tr>
+</tbody></table>
+<p>The match estimate uses 1.5 million simulated paid boards. The Free Spins estimate uses 20,000 simulated runs. The scatter and board-fill frequencies are exact for the model before rounding. The long-run return combines simulated pattern and bonus payouts, exact seed-award expectation, and recycling the full 0.5% meter contribution. The estimate assumes constant stakes and long runs. A fresh meter, short session, or stake change can produce very different results. No payout percentage is promised.</p>
+<h2>Match and settle</h2>
+<p>Compare the shape multipliers first. If two shapes tie, compare their payouts. If their payouts tie, use the first scanned shape. Pay one shape. Do not pay shapes inside it again. For a full board, add the separate 10,000× Grizzly Grand award. Pots and Pawprints otherwise have no pattern value. Wild Paw substitutes for a paying symbol, never a feature tile or a full board. Three Clovers grant one drop of food, which is not directly counted in the base return estimate. Super Honeycomb and Super Salmon are paying symbols.</p>
+<p>Example: Stake 10. Three Black Bear Cubs line up vertically. Their value is 0.70. The shape value is 1. The payout is <code>10 × 0.70 × 1 = 7</code>. The net change is −3.</p>
+<h2>Four funded meters</h2>
+<p>Add 0.5% of each paid stake to the meters. Divide it equally. The meter amount is its seed multiplier times the current stake, plus the accrued credits. A separate draw can award one meter on each paid spin. Reset only the awarded meter. Neither current meter amounts nor the stake changes those odds.</p>
+<table><thead><tr><th>Meter</th><th>Seed</th><th>Paid-spin trigger</th></tr></thead><tbody>
+<tr><td>Mini Cub</td><td>50×</td><td>1 in 101</td></tr><tr><td>Minor Bear</td><td>200×</td><td>1 in 1,200</td></tr><tr><td>Major Grizzly</td><td>1,000×</td><td>1 in 12,000</td></tr><tr><td>Grand Honey</td><td>5,000×</td><td>1 in 100,000</td></tr>
+</tbody></table>
+<h2>Practice and storage</h2><p>Practice uses fixed boards and an isolated balance. Exit practice to return to your saved cabinet. Your game uses local browser storage. There are no purchases, deposits, withdrawals, accounts inside the game, or prizes.</p>
+</main></html>
