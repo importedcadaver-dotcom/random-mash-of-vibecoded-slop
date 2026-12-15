@@ -10,6 +10,6 @@ Explore the slots, roulette, blackjack, high rollers, bar, cashier, manager's po
 Art is original programmatically authored raster geometry inspired by MS Paint: flat palette, integer-coordinate pencil-style lines and aliased fills. No image-generation tool, imported artwork, assets, or vector art files. Text uses the browser's Courier font and may be antialiased by the browser. This is not artwork literally drawn by a human in Microsoft Paint.
 
 ## Verification
-Embedded JavaScript was executed in a mocked Canvas environment: 14 assertions covering spawn, collision, ledger/front escape, staff/alley escape, slots, roulette, drink detection, replacement drink, claim failure, restart, movement, and claim transfer. Browser visual review and sustained human playtesting are still pending.
+Embedded JavaScript was executed in a mocked Canvas environment: 14 assertions covering spawn, collision, ledger/front escape, staff/alley escape, slots, roulette, drink detection, replacement drink, claim failure, restart, movement, and claim transfer. A separate 4-pixel-grid collision flood fill reached 16,548 walkable cells and all 22 interaction targets, including both exits. Browser visual review and sustained human playtesting are still pending.
 
 References consulted: XGen's Stick RPG Complete (Flashpoint/Newgrounds), MDN CanvasRenderingContext2D.imageSmoothingEnabled and crisp pixel art rendering.
