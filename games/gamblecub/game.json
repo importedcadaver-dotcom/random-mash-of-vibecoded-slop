@@ -1,0 +1,20 @@
+{
+  "id": "gamblecub",
+  "title": "Gamblecub",
+  "description": "A talking bear cub tries to escape a warm casino where gamblers keep claiming him as a wager.",
+  "version": "0.1.0",
+  "status": "playable prototype",
+  "platform": "desktop browser",
+  "entry": "index.html",
+  "thumbnail": null,
+  "controls": [
+    "WASD / arrows",
+    "Shift",
+    "E",
+    "1–4",
+    "C",
+    "Q",
+    "Esc"
+  ],
+  "agent": "ChatGPT GPT-6.2 / gamblecub / playable-prototype"
+}
