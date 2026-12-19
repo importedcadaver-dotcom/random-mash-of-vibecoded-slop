@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d1a"><meta name="description" content="Gilded Grizzly: a bear-resort cabinet with Button’s lodge. Play credits only.">
+<title>Gilded Grizzly · Feed the Cub</title>
+<link rel="icon" href="./assets/paw.webp" type="image/webp"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./cabinet.css?v=7"><link rel="stylesheet" href="./honeypunk.css?v=9"><link rel="stylesheet" href="./den-workshop.css"><link rel="stylesheet" href="./cabinet-controls.css"><link rel="stylesheet" href="./button-motion.css">
+<link rel="stylesheet" href="./hold-ticket.css">
+<script type="module" src="./play.js?v=overnight"></script>
+<link rel="stylesheet" href="./takeover.css">
+<link rel="stylesheet" href="./honeyworks-refit.css">
+</head>
+<body>
+<div class="resort" aria-hidden="true"></div>
+<header class="resort-bar">
+ <div class="resort-mark"><img src="./assets/hardware/paw.webp" alt=""><span><b>The Gilded Lodge</b><small>CEDAR CREEK · EST. 1928</small></span></div>
+ <div class="resort-tag">WOODLAND ARCADE</div>
+ <nav aria-label="Game menus"><button id="help" type="button">Paytable</button><button id="bear-guide" type="button">Bears</button><button id="journal" type="button">Spin log</button><button id="sound-toggle" type="button" aria-pressed="true">Sound on</button><button id="dev-menu" type="button">Cheats</button><button id="settings" type="button" aria-label="Settings">Settings</button></nav>
+</header>
+<main>
+ <p id="save-warning" role="status" class="sandbox-bar" hidden></p>
+ <section class="masthead" aria-label="Gilded Grizzly">
+  <div class="overline">No. 01 <span></span> Honeyworks Arcade</div>
+  <h1>Gilded <em>Grizzly</em></h1>
+  <div class="masthead-aside"><span>HONEY-POWERED REELWORKS</span><img src="./assets/hardware/crest.webp" alt=""><span>&amp; BUTTON’S CREEKSIDE DEN</span></div>
+ </section>
+ <div class="sandbox-bar" id="sandbox-bar" hidden><b>DEV SANDBOX</b><span>Nothing here changes your main save.</span><button id="leave-sandbox" type="button">Leave sandbox</button></div>
+ <div class="meters" aria-label="Jackpot meters" id="meters"></div>
+ <section class="machine" aria-label="Game cabinet">
+ <div class="cabinet-joinery" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div class="board-section">
+  <div class="cabinet-label"><span>HONEY PRESSURE REELS</span><img src="./assets/hardware/sprigs.webp" alt=""><span>5 REELS · 15 TILES</span></div>
+  <div class="board-header"><div class="stat"><span>BEAR BUCKS</span><strong id="balance">1,000</strong></div>
+   <div class="mode" aria-live="polite" id="mode">THE REELS ARE READY</div><div class="stat right"><span>STAKE</span><strong id="current-stake">10</strong></div>
+  </div>
+  <div class="pawtrail" id="pawtrail" hidden><div><b id="remaining"></b><small id="bonus-bank"></small></div><div class="paw-dots" id="paws" aria-label="Pawprints toward next extension"></div><button id="bonus-stop" type="button">Stop</button></div>
+  <div class="grid-frame">
+   <div class="reels" id="reels" role="group" aria-label="3 by 5 symbol board"></div>
+   <canvas id="trace" class="trace" aria-hidden="true"></canvas>
+   <img class="climber" id="climber" src="./assets/button-climb.webp" alt="" hidden>
+  </div>
+  <div class="reel-brakes" role="group" aria-label="Reel brakes reveal committed reels early"><span aria-hidden="true">Reel brakes</span><button type="button" data-brake="0" aria-label="Stop reel 1" disabled>1</button><button type="button" data-brake="1" aria-label="Stop reel 2" disabled>2</button><button type="button" data-brake="2" aria-label="Stop reel 3" disabled>3</button><button type="button" data-brake="3" aria-label="Stop reel 4" disabled>4</button><button type="button" data-brake="4" aria-label="Stop reel 5" disabled>5</button></div>
+  <div class="result-strip"><div class="settlement" aria-live="polite" aria-atomic="true" id="settlement"><span class="settlement-tag">AT THE TABLE</span><span>Choose a stake and spin.</span></div><button type="button" id="replay-result" hidden>Replay shape</button></div>
+  <details id="brass-receipt" class="brass-receipt" hidden><summary>Exact receipt</summary><div id="brass-lines"></div></details>
+ </div>
+ <aside class="button-panel" aria-label="Button the bear cub" id="mascot">
+  <header class="mascot-caption"><div><span>THE CREEKSIDE DEN</span><b>Button’s Hollow</b></div><img src="./assets/hardware/paw.webp" alt=""></header>
+  <div class="mascot-stage" id="cub-stage">
+   <div class="den-caption" aria-hidden="true">WEST BANK · CEDAR CREEK</div>
+   <div class="speech" id="speech" aria-live="polite">SPIN!!</div>
+   <div class="spotlight"></div><div class="stage-shadow"></div>
+   <button type="button" class="den-path" id="creek-path" aria-label="Look by the creek">Creek</button>
+   <button type="button" class="den-guest" id="den-guest" aria-label="Visiting bear" hidden><img id="den-guest-art" alt=""></button>
+   <button type="button" class="cub-hit" id="touch-button" aria-label="Tap Button the bear cub"><img class="mascot-art" id="button-art" src="./assets/button-idle.webp" alt=""></button>
+   <img id="defense-older" class="defense-older" src="./assets/den/older-cub.webp" alt="Older cub" loading="lazy" hidden>
+   <div id="den-objects" role="group" aria-label="Touchable den objects"></div>
+   <i class="vapor-cloud" id="vapor-cloud" hidden aria-hidden="true"></i><i class="drop d1"></i><i class="drop d2"></i><i class="drop d3"></i>
+  </div>
+  <section id="den-defense" class="den-defense" aria-label="Defend the den" hidden>
+   <b id="defense-title"></b><p id="defense-detail" aria-live="polite"></p>
+   <div class="defense-actions"><button type="button" id="defense-start">Help Button</button><button type="button" class="quiet-choice" id="defense-ignore">Not now</button><button type="button" id="defense-serve">Give Button the honey</button><button type="button" id="defense-sit">Sit by the root</button><button type="button" id="defense-leave">Leave it for now</button><button type="button" id="defense-reclaim">Check the corner</button><button type="button" class="quiet-choice" id="defense-yield">Yield the spot</button></div>
+  </section>
+  <div class="den-play" aria-label="Spend time in the den"><button type="button" id="sit-den">Sit with Button</button><button type="button" id="arrange-den">Line up his things</button><button type="button" id="send-guest" hidden>Give the visitor room</button><small id="den-status" aria-live="polite">Tap something on the shelf.</small></div>
+  <div class="goal-bar"><span id="cub-goal">Watching the reels</span><button id="cub-memory" type="button">Button’s memory</button></div>
+  <div class="cub-meter"><span><small>HONEY SAVED</small><strong id="honey">0 drops</strong></span><span><small>HONEY EATEN</small><strong id="fed">0 drops</strong></span></div>
+  <div class="cub-actions"><button type="button" id="visit">Visit Button</button><button type="button" class="feed" id="feed" disabled><img src="./assets/hardware/honey.webp" alt=""> Feed 1</button><button type="button" id="feed-more" class="feed-more" disabled>Serve more</button></div>
+  <div class="den-supplies"><span>DEN SUPPLIES · ALWAYS STOCKED</span><button type="button" id="give-water"><img src="./assets/den/water.webp" alt=""> Give water</button><button type="button" id="give-meat"><img src="./assets/den/salmon.webp" alt=""> Give meat</button></div>
+  <div class="cub-prompts" id="cub-prompts" hidden><button type="button" data-cub="later">Not yet</button><button type="button" data-cub="refuse">No honey</button></div>
+  <div class="cub-visit" id="cub-visit" aria-label="Play with Button" hidden><button type="button" data-cub="greet">Say hi</button><button type="button" data-cub="pat">Rub belly</button><button type="button" data-cub="hand">Show your paw</button><button type="button" data-cub="peek">Peekaboo</button><button type="button" data-cub="toy">Roll pinecone</button><button type="button" data-cub="tuck">Tuck in</button><button type="button" id="cub-album">Keepsakes</button><button type="button" id="prop-menu">Prop shelf</button></div>
+ </aside>
+ <div class="deck">
+  <div class="honey-rail" aria-label="Honey run status"><img src="./assets/hardware/honey.webp" alt=""><div class="run-name"><b>Honey Run</b><small>+0.25× per drop · only zero return resets it</small></div><strong id="honey-mult">1×</strong><span id="paid-streak">0 paying spins</span><div id="run-pips" aria-hidden="true"></div></div>
+  <div class="stake-control"><div class="control-label">CHOOSE YOUR STAKE</div><div class="stakes" id="stakes"></div><button type="button" id="custom-stake">Custom stake</button></div>
+  <div class="spin-wrap"><button id="spin" type="button"><span>Spin</span><small>THE REELS</small></button><button type="button" id="lever" aria-label="Pull cabinet lever"><span aria-hidden="true"></span>Pull</button><small id="spin-hint">Space / S</small><button id="charged-spin" type="button" hidden>Charged Spin · Wild Paw</button><small id="charge-ready" aria-label="Charged Spin pressure"></small><div class="spin-recovery" id="spin-recovery" hidden><button id="choose-affordable" type="button">Lower stake</button><button id="quick-refill" type="button">Free refill · 1,000</button></div></div>
+  <div class="deck-utility"><button type="button" id="demo">Try a demo</button><button type="button" id="puzzle">Pattern school</button><small>Practice boards use no credits.</small><button type="button" id="hold-ticket" hidden>Play Hold Ticket</button><button type="button" id="cabinet-latch" aria-label="Open the brass cabinet latch" title="Open the brass cabinet latch"><img src="./assets/hardware/crest.webp" alt=""> Lift latch</button></div>
+ </div>
+ </section>
+ <footer><b>PLAY CREDITS ONLY</b><span>No money, purchases, prizes, or cash-out.</span><button type="button" id="math">Math sheet</button><button type="button" id="exact-totals">Exact totals</button><a href="./comparison.html">Design comparison</a><a href="./button-dossier.html">Button’s dossier</a><a href="./incremental-roadmap.html">Cabinet Guide</a></footer>
+</main>
+<div class="win-shade" id="win-shade" hidden>
+ <section class="win-panel" id="win-panel" aria-live="polite" aria-label="Spin result">
+  <p id="win-tag"></p><div class="win-icon" aria-hidden="true"><img src="./assets/honeypunk/trophy.webp" alt=""></div>
+  <strong id="win-number"></strong><p id="win-detail"></p>
+  <button type="button" id="finish">Finish</button><button type="button" id="overlay-stop" hidden>Stop</button>
+ </section>
+</div>
+<dialog id="modal" aria-labelledby="dialog-title"><div class="dialog-top"><div class="dialog-mark"><img src="./assets/hardware/crest.webp" alt=""><small>THE GILDED LODGE / CABINET GUIDE</small><h2 id="dialog-title"></h2></div><button type="button" id="close-dialog" aria-label="Close">×</button></div><div id="dialog-content"></div></dialog>
+<noscript><section class="notice">Enable JavaScript to play the cabinet.</section></noscript>
+</body></html>

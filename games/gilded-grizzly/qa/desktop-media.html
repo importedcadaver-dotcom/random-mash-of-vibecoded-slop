@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>Gilded Grizzly · Desktop media QA</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./den-workshop.css"><link rel="stylesheet" href="./button-motion.css">
+<style>body{background:#1c211e;color:#eee;font:16px system-ui;padding:2rem} #cub-stage{position:relative;display:block;width:420px;height:350px;background:center/cover url(assets/den/hollow.webp);padding:0} #button-art{position:absolute;inset:auto 10px 8px 20px;width:350px;height:300px;object-fit:contain} #checks{white-space:pre-wrap} button{margin:8px}.running{color:#ffde97}.ok{color:#bad698}.bad{color:#ff8989}</style>
+<h1>Desktop frame and asset checks</h1>
+<button id="assets">Decode shipped media</button><button id="motion">Play every Button motion</button><button id="reduced">Verify reduced-motion endpoints</button>
+<div id="cub-stage"><img id="button-art" src="assets/button-idle.webp" alt="Button"><i id="vapor-cloud" class="vapor-cloud" hidden></i></div>
+<output id="checks" aria-live="polite">Ready.</output>
+<script type="module">
+import {stage,MOTIONS} from './cub-stage.js';
+const obj={image:document.querySelector('#button-art'),stage:document.querySelector('#cub-stage'),cloud:document.querySelector('#vapor-cloud'),bear:n=>'./assets/button-'+n+'.webp'};
+const out=document.querySelector('#checks');const buttons=[...document.querySelectorAll('button')];let controller=null;
+const line=(status,text)=>{const row=document.createElement('div');row.className=status;row.textContent=text;out.append(row);};
+const run=(fn)=>async()=>{buttons.forEach(x=>x.disabled=true);out.replaceChildren();try{await fn();line('ok','Passed.');}catch(e){line('bad','Failed: '+e.message);}finally{buttons.forEach(x=>x.disabled=false);}};
+document.querySelector('#assets').onclick=run(async()=>{
+ const assets=await (await fetch('./asset-manifest.json')).json();
+ let img=0,snd=0;
+ for(const a of assets){
+  if(/\.(mp3|wav)$/.test(a)){
+   const audio=new Audio();await new Promise((yes,no)=>{audio.onloadeddata=yes;audio.onerror=()=>no(Error(a));audio.preload='auto';audio.src=a;audio.load();});snd++;
+  }else{const image=new Image();image.src=a;try{await image.decode();}catch{throw Error(a);}if(!image.naturalWidth)throw Error(a);img++;}
+ }
+ line('ok',img+' images and '+snd+' sound files decoded in desktop Chrome.');
+});
+function motions(reduced){
+ return async()=>{
+  controller?.stop();controller=stage({...obj,reduced});
+  for(const [key,frames] of Object.entries(MOTIONS)){
+   line('running','Playing '+key);
+   let done=false;
+   await new Promise((yes,no)=>{const deadline=setTimeout(()=>no(Error(key+' timed out')),10000);
+    controller.play(key,()=>{done=true;clearTimeout(deadline);yes();});});
+   if(!done||controller.current()!==frames.at(-1).pose||obj.stage.dataset.characterBeat||!obj.cloud.hidden)throw Error(key+' did not settle');
+   await obj.image.decode();
+   line('ok',key+' → '+controller.current()+(reduced?' (reduced motion)':''));
+  }
+  line('ok',Object.keys(MOTIONS).length+' motion sequences verified.');
+ };
+}
+document.querySelector('#motion').onclick=run(motions(false));
+document.querySelector('#reduced').onclick=run(motions(true));
+</script>

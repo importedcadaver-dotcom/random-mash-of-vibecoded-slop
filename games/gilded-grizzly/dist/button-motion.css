@@ -1,0 +1,25 @@
+/* Small additive weight shifts over the original WebP pose sequence, never
+   rescaling the bear or moving click targets. Deck and prop hitboxes stay put. */
+#cub-stage[data-character-beat] .mascot-art {
+  transform-origin:50% 97%;
+  animation:var(--beat-clip) var(--beat-time) ease-in-out both!important;
+}
+#cub-stage[data-character-beat=tilt]{--beat-clip:bear-tilt;--beat-time:790ms}
+#cub-stage[data-character-beat=peek]{--beat-clip:bear-peek;--beat-time:830ms}
+#cub-stage[data-character-beat=paw]{--beat-clip:bear-paw;--beat-time:750ms}
+#cub-stage[data-character-beat=hold]{--beat-clip:bear-hold;--beat-time:770ms}
+#cub-stage[data-character-beat=turn]{--beat-clip:bear-turn;--beat-time:805ms}
+#cub-stage[data-character-beat=lean]{--beat-clip:bear-lean;--beat-time:880ms}
+#cub-stage[data-character-beat=plant]{--beat-clip:bear-plant;--beat-time:870ms}
+#cub-stage[data-character-beat=curl]{--beat-clip:bear-curl;--beat-time:900ms}
+@keyframes bear-tilt {0%,100%{rotate:0deg}45%{rotate:-3deg}}
+@keyframes bear-peek {0%,100%{translate:0}37%,61%{translate:-7% 0;rotate:-2deg}}
+@keyframes bear-paw {0%,100%{rotate:0deg}20%,39%{rotate:-1.5deg}}
+@keyframes bear-hold {0%,100%{rotate:0deg}38%,73%{rotate:1.8deg}}
+@keyframes bear-turn {0%,100%{translate:0}26%,59%{translate:-5% 0}}
+@keyframes bear-lean {0%,100%{rotate:0deg}52%,72%{rotate:3deg}}
+@keyframes bear-plant {0%,100%{translate:0}28%{translate:-4% 0}56%{translate:0}}
+@keyframes bear-curl {0%,100%{rotate:0deg}28%{rotate:1.2deg}}
+@media(prefers-reduced-motion:reduce){
+  #cub-stage[data-character-beat] .mascot-art{animation:none!important}
+}

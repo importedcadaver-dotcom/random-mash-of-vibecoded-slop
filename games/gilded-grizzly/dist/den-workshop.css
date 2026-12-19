@@ -1,0 +1,84 @@
+/* Scenic interface: native-aspect background and props are anchored to the two painted ledges. */
+#cub-stage{background:linear-gradient(0deg,#10171156,transparent 25%),url('./assets/den/hollow.webp') center/100% 100% no-repeat;flex:0 0 auto;width:100%;min-height:0;aspect-ratio:1;overflow:hidden;border-radius:30% 30% 8px 8px/13% 13% 8px 8px}
+#cub-stage .speech{top:6%;z-index:7;max-width:84%;background:#151d16ed;}
+#cub-stage .cub-hit{position:absolute;inset:auto auto 6% 13%;width:64%;height:62%;z-index:2;overflow:visible;border-radius:24px}
+#cub-stage .mascot-art{width:100%;height:100%;left:0;bottom:0;object-position:45% 100%;}
+#cub-stage[data-guest=adult] .cub-hit{left:22%;width:61%}
+#cub-stage[data-guest=adult] .mascot-art{object-position:68% 99%}
+.den-path{position:absolute;left:11%;bottom:41%;z-index:4;padding:.22rem .52rem;border-radius:12px;background:#17281eea;border:1px solid #cbac6db0;color:#ffeecc;font:660 .67rem var(--sans);box-shadow:0 3px 10px #0a161188}
+#cub-stage[data-guest]:not([data-guest=none]) .den-path{display:none}
+.den-guest{position:absolute;left:4%;bottom:29%;z-index:2;padding:0;width:36%;height:38%;border:0;background:none;animation:den-in .52s ease-out both;}
+.den-guest img{display:block;width:100%;height:100%;object-fit:contain;object-position:10% 100%;filter:drop-shadow(0 6px 7px #131a15a5);pointer-events:none}
+.den-guest[data-visitor=cub]{width:24%;height:27%;left:9%;bottom:28%}
+@keyframes den-in{from{opacity:0;transform:translateX(-18%)}to{opacity:1;transform:translateX(0)}}
+#den-objects{position:absolute;inset:0;pointer-events:none;z-index:4}
+.den-item{--size:10%;position:absolute;margin:0;left:var(--x);top:var(--y);transform:translate(-50%,-99%);width:var(--size);height:12%;border-radius:5px;border:1px solid transparent;display:grid;place-items:end center;background:none;padding:1px;pointer-events:auto;transition:left .38s ease,top .38s ease,transform .18s ease}
+.den-item img{width:100%;height:100%;max-height:100%;min-height:0;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 3px 2px #221309a0);pointer-events:none;}
+.den-item:disabled{opacity:.85}
+.den-item:hover:not(:disabled),.den-item:focus-visible{background:#261f133d;border:1px solid #e2b875c4}
+.item-tip{position:absolute;bottom:100%;right:0;z-index:11;max-width:120px;min-width:70px;display:none;padding:.12rem .36rem;line-height:1.2;border:1px solid #b99a60;background:#101a17;color:#eed9ae;border-radius:4px;font-size:.64rem;text-align:center;pointer-events:none}
+.den-item:hover .item-tip,.den-item:focus-visible .item-tip{display:block}
+.den-item[data-item=puff]{--x:57%;--y:36.7%;--size:7%}.den-item[data-item=honey]{--x:67%;--y:36.7%}
+.den-item[data-item=water]{--x:78%;--y:36.7%;--size:9%}.den-item[data-item=milk]{--x:90%;--y:36.7%;--size:9%}
+.den-item[data-item=cone]{--x:58%;--y:50.5%;--size:12%;height:10.2%}.den-item[data-item=blanket]{--x:73%;--y:50.5%;--size:16%;height:10.2%}
+.den-item[data-item=meat]{--x:88%;--y:50.5%;--size:13%;height:9%}
+.den-item[data-item=stone]{--x:93%;--y:63%;--size:12%;height:8%}
+.den-item[data-item=cone][data-place=mat]{--x:66%;--y:88%}
+.den-item[data-item=stone][data-place=mat]{--x:26%;--y:81%}
+.den-item[data-item=blanket][data-place=nest]{--x:80%;--y:83%;--size:24%;height:16%}
+#cub-stage[data-layout=three] .den-item[data-item=cone]{--x:33%;--y:94%}
+#cub-stage[data-layout=three] .den-item[data-item=stone]{--x:51%;--y:94%}
+#cub-stage[data-layout=three] .den-item[data-item=water]{--x:69%;--y:94%}
+#cub-stage:has(#button-art[data-pose=vapor]) .den-item[data-item=puff] img{opacity:.07}
+#cub-stage:has(#button-art[data-pose=bed]) .den-item[data-item=blanket][data-place=nest] img{opacity:.1}
+#cub-stage .vapor-cloud{left:40%;bottom:22%}
+.den-play{display:flex;flex-wrap:wrap;gap:4px 7px;padding:0 0 4px;margin:0;border-bottom:1px solid #b88b5069}
+.den-play button{font-size:.73rem;background:none;color:#ecce95;border:0;border-bottom:1px solid #ab875282;border-radius:0;padding:2px 3px}
+.den-play small{width:100%;font-size:.74rem;line-height:1.24;color:#dcc6a3;min-height:1.25em;}
+.deck-utility button#cabinet-latch{border:1px solid #bd956497;border-radius:17px;background:#211a11;color:#e1b883;display:flex;align-items:center;gap:5px;padding:.16rem .56rem;margin-top:4px;font-size:.71rem;white-space:nowrap}
+#cabinet-latch img{width:27px;height:16px;object-fit:contain}
+#charged-spin{border-radius:16px;border:1px solid #76bcb3;background:linear-gradient(#204d48,#17332e);color:#c2f5e9;font-size:.74rem;line-height:1.18;padding:.34rem .56rem;max-width:100%}
+.workshop-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+.workshop-part{border:1px solid #a4815378;background:linear-gradient(155deg,#3d3428,#1a2821);border-radius:8px;padding:.58rem;}
+.workshop-part img{display:block;height:65px;width:100%;object-fit:contain}
+.workshop-part h3{font-size:1.08rem;margin:.48rem 0 .24rem}
+.workshop-part small{color:#ecc382;font-weight:740;letter-spacing:.055em;font-size:.64rem}
+.workshop-part p{font-size:.81rem}
+@media(max-width:500px){.workshop-parts{grid-template-columns:1fr}.den-item .item-tip{font-size:.57rem}.den-path{font-size:.62rem}.den-play small{font-size:.69rem}}
+@media(prefers-reduced-motion:reduce){.den-item,.den-guest{transition:none;animation:none}}
+/* Only the brass latch hints at a blueprint; the main cabinet stays uncluttered. */
+#cabinet-latch.plans-ready::after{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#ffdd8c;box-shadow:0 0 .55rem #eaa244;display:inline-block;margin-inline-start:.4rem;flex:none}
+.workshop-exact{overflow-wrap:anywhere}
+
+/* The location is persistent; the hand/mouth pose owns the drawing while it is held. */
+.den-item[data-item=water][data-place=mat]{--x:74%;--y:85%}
+.den-item[data-item=water][data-place=tipped]{--x:77%;--y:88%;transform:translate(-50%,-99%) rotate(72deg)}
+.den-item[data-item=water][data-place=tipped]::after{content:"";position:absolute;left:64%;bottom:0;width:45%;height:14%;background:#75948d80;border-radius:50%;box-shadow:0 0 6px #a3c4be72;transform:rotate(-72deg);pointer-events:none}
+.den-item[data-item=cone][data-place=rolled]{--x:13%;--y:92%}
+.den-item[data-item=stone][data-place=nest]{--x:78%;--y:94%}
+.den-item[data-item=stone][data-condition=turned] img{transform:rotate(-25deg) scaleX(-1)}
+.den-item[data-item=blanket][data-place=drying]{--x:52%;--y:59%;transform:translate(-50%,-99%) rotate(-13deg)}
+.den-item[data-item=blanket][data-condition=wrong] img{transform:rotate(13deg)}
+.den-item[data-item=blanket][data-condition=damp] img{filter:brightness(.68) saturate(.64)}
+#cub-stage:has(#button-art[data-pose=vapor]) .den-item[data-item=puff],
+#cub-stage:has(#button-art[data-pose=water]) .den-item[data-item=water],
+#cub-stage:has(#button-art[data-pose=milk]) .den-item[data-item=milk],
+#cub-stage:has(#button-art[data-pose=meat]) .den-item[data-item=meat],
+#cub-stage:has(#button-art:is([data-pose=playtoy],[data-pose=toyroll])) .den-item[data-item=cone],
+#cub-stage:has(#button-art[data-pose=carry]) .den-item[data-item=blanket],
+#cub-stage:has(#button-art[data-pose=bed]) .den-item[data-item=blanket][data-place=nest]{visibility:hidden}
+#cub-stage[data-seat=by] .cub-hit{margin-left:2%}
+#cub-stage[data-seat=close] .cub-hit{margin-left:-3%}
+#cub-stage[data-seat=aside] .cub-hit{margin-left:4%}
+.den-choices{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;width:100%;padding:.15rem 0}
+.den-choices[hidden]{display:none}
+.den-choices button{border:1px solid #bf966486;border-radius:10px;background:#26291d;padding:.27rem .47rem;line-height:1.3}
+#cub-stage[data-creek-scene=ask] .den-guest[data-visitor=cub]{left:17%;bottom:21%}
+#cub-stage[data-creek-scene=tug] .den-guest[data-visitor=cub]{left:31%;bottom:12%;animation:creek-reach .55s ease-out both;z-index:3}
+#cub-stage[data-creek-scene=tug] .den-item[data-item=stone]{--x:54%;--y:87%}
+#cub-stage[data-creek-scene=tug] .cub-hit{margin-left:7%;animation:creek-brace .55s ease-out both}
+@keyframes creek-reach{0%{transform:translate(-36%,-5%)}55%{transform:translate(12%,5%) rotate(5deg)}100%{transform:translate(0,0)}}
+@keyframes creek-brace{0%,100%{transform:translateX(0)}47%{transform:translateX(8%) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){#cub-stage[data-creek-scene=tug] :is(.den-guest,.cub-hit){animation:none}}
+.den-item[hidden]{display:none}
+#cub-stage[data-creek-scene=hidden] .den-guest[data-visitor=cub]{left:14%;bottom:20%}

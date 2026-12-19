@@ -1,0 +1,14 @@
+/* Small hardware accents, not a new face for the Cabinet. */
+.reel-brakes{display:flex;justify-content:end;gap:4px;align-items:center;min-height:37px;padding:.16rem .2rem;color:#d2b178}
+.reel-brakes span{font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;margin-right:.26rem}
+.reel-brakes button{font:700 .7rem var(--serif);min-width:33px;min-height:30px;padding:0;color:#f6d799;border:1px solid #6c5132;border-radius:6px;background:linear-gradient(#604529,#2f2118);box-shadow:0 2px 0 #221811}
+.reel-brakes button:not(:disabled){color:#211a0c;background:linear-gradient(#d1ad65,#9d7033);border-color:#f0ce84}
+.reel-brakes button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.spin-wrap>#lever{width:auto;min-height:34px;padding:.14rem .5rem;gap:7px;border-radius:6px;color:#f8d88c;text-shadow:0 1px #331b10;font:700 .72rem var(--serif);letter-spacing:.08em;background:linear-gradient(#51351d,#2c2117);border-color:#7a592c;box-shadow:0 2px 0 #291b12}
+#lever span{display:block;width:4px;height:16px;border-radius:4px;position:relative;transform:rotate(24deg);background:linear-gradient(90deg,#5e431d,#eece80,#987037);transform-origin:50% 100%}
+#lever span::before{content:"";position:absolute;width:10px;height:10px;left:-3px;top:-2px;border-radius:100%;background:radial-gradient(circle at 40% 35%,#f6bf83,#af4128 60%,#68261a)}
+#lever:active:not(:disabled) span{transform:rotate(58deg)}
+@media(max-width:565px){.reel-brakes button{min-width:38px;min-height:34px}.spin-wrap>#lever{min-height:38px}}
+#paws .next-paw{opacity:.74;filter:drop-shadow(0 0 5px #e8ae54);outline:1px solid #e8ae5477;outline-offset:1px;border-radius:4px}
+#charge-ready{font-size:.62rem;font-weight:700;letter-spacing:.075em;color:#c0a07a}
+#charge-ready[data-ready]{color:#ffe0a0;text-shadow:0 0 5px #d87930}

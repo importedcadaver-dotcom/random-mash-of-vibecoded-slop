@@ -1,0 +1,9 @@
+{
+  "id": "gilded-grizzly",
+  "title": "Gilded Grizzly",
+  "version": "23.0.0",
+  "status": "staging",
+  "platform": "desktop-browser",
+  "entrypoint": "dist/index.html",
+  "test": "npm test"
+}

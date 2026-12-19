@@ -1,0 +1,25 @@
+{
+  "N": 1500000,
+  "K": 20000,
+  "baseHit": 0.28626666666666667,
+  "basePatternReturn": 0.13824823333267733,
+  "bonusObserved": 0.005780666666666667,
+  "exactTrigger": 0.0056740724642768345,
+  "exactGrand": 4.794372960027606e-11,
+  "meanBonusSpins": 19.442,
+  "maxBonusSpins": 420,
+  "freeSpinEV": 0.015843840208630708,
+  "jackpotSeeds": 0.7950495049504951,
+  "poolReturnLongRun": 0.005,
+  "estimate": 0.9541420579290991,
+  "shape": {
+    "diagonal": 114926,
+    "horizontal": 177684,
+    "vertical": 107651,
+    "four": 24166,
+    "five": 2942,
+    "arrow": 2009,
+    "triangle": 22
+  },
+  "normalization": 1
+}

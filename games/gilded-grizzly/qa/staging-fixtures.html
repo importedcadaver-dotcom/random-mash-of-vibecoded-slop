@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>Gilded Grizzly · Desktop QA</title>
+<h1>Desktop acceptance fixtures</h1>
+<p>Reset only the isolated QA cabinet, never the ordinary cabinet.</p>
+<div id="fixtures"></div>
+<script type="module">
+import {initial,paidSpin,freeSpin,makeBonus,illustrative} from './engine.js';
+import {applyHoney} from './honey-boost.js';
+import {sub} from './wide-number.js';
+import {readTakeover,stageTakeover,startDefense,commitDefense,yieldDefense,leaveDefense} from './takeover.js';
+const key='gilded-grizzly-save-qa-desktop';
+const base={...initial(),stake:5,honey:100,fed:1,honeyPips:1,paidStreak:4};
+const blank=[...illustrative.loss],makePaid=(b,stake=5,wallet=1000,pips=1)=>({...base,stage:'paid',stake,balance:sub(wallet,stake),honeyPips:pips,pending:applyHoney(paidSpin({...base,stake},undefined,b,-1),pips)});
+const settleEnd={...makeBonus(5),left:0,ran:22,total:17.63,paused:true};
+const asBon=(bonus,pendingFree)=>({...base,stage:'bonus',bonus,pendingFree});
+const fixture={
+ 'Feed and rapid Spin':()=>base,
+ 'Wet blanket at the nest':()=>({...base,den:{blanket:'nest',fold:'damp',quietVisits:false}}),
+ 'Returning creek cub without a feud':()=>({...base,den:{visits:2,cubVisits:1,stone:'mat',guestAt:0}}),
+ 'Fresh honey offer and idle Button':()=>({...base,honeyPrompt:true,offer:{id:12,kind:'pending',asked:false,lastAnswer:''}}),
+ 'Hold Ticket preview for reload':()=>({...base,hold:{progress:0,serial:1,ticket:{id:1,stake:5,first:[...illustrative.vertical],pick:null,held:null,final:null}}}),
+ 'Interrupted partial return':()=>makePaid(illustrative.vertical),
+ 'Interrupted break-even return':()=>makePaid([8,12,8,11,8,8,8,8,8,9,2,14,9,9,10]),
+ 'Interrupted zero return':()=>makePaid(blank),
+ 'Huge interrupted Grand':()=>makePaid(illustrative.full,'1'+'0'.repeat(100),'3'+'0'.repeat(101),'2'+'0'.repeat(50)),
+ 'Free Spins single extension pending':()=>{const b={...makeBonus(5),paws:6,left:2,ran:8,total:11};return asBon(b,freeSpin(b,undefined,illustrative.extension));},
+ 'Free Spins triple extension pending':()=>{const b={...makeBonus(5),paws:6,left:1,ran:30,total:15};return asBon(b,freeSpin(b,undefined,Array(15).fill(12)));},
+ 'Exhausted final bonus awaiting credit':()=>asBon(settleEnd),
+ 'Interrupted final free roll':()=>{const b={...makeBonus(5),left:1,ran:21,total:17.63};return asBon(b,freeSpin(b,undefined,blank));},
+ 'Committed uncredited Hold payout':()=>({...base,hold:{progress:0,serial:1,ticket:{id:1,stake:5,first:[...illustrative.vertical],held:0,final:[...illustrative.vertical]}}}),
+ 'Unanswered den invitation':()=>({...base,takeover:{...stageTakeover(readTakeover(),'natural'),practice:null}}),
+ 'Interrupted den win':()=>({...base,takeover:{...commitDefense(startDefense(stageTakeover(readTakeover(),'win'))),practice:null}}),
+ 'Older cub waiting for reclaim':()=>({...base,takeover:{...leaveDefense(yieldDefense(stageTakeover(readTakeover(),'natural'))),practice:null}}),
+ 'Damaged paid save':()=>({...base,stage:'paid',pending:{board:[99],gross:2}}),
+ 'Every attached part available':()=>({...base,balance:50000,workshop:{levels:{},plans:{double:3,split:1,deep:2},equipped:null,pressure:0},last:{...paidSpin(base,undefined,illustrative.wild,-1),kind:'paid'}})
+};
+for(const [name,load] of Object.entries(fixture)){
+ const button=document.createElement('button');button.textContent=name;
+ button.onclick=()=>{localStorage.setItem(key,JSON.stringify(load()));location.href='./';};
+ document.querySelector('#fixtures').append(button,document.createElement('br'));
+}
+</script>

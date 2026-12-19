@@ -1,0 +1,8 @@
+# V22 — The brass receipt flap
+
+Desktop only; one cabinet and no new modal. Chrome showed a short amount and the spin log, but the exact reason for a large return was scattered across labels and only easy to check by opening a modal. Keep the current quick receipt and put a small stamped “Exact receipt” flap below it, shut by default, available only for the last settled paid spin. It can open during ordinary play without interrupting or changing input/odds.
+
+- Inside: pattern, fitted part, Honey Run, separate Grand, independent meter, returned, stake, and net. Show the exact strings; include distinct credit-free Clover count and clearly identify it as food, never a payout. Label any older receipt that lacks all parts as a legacy record; show its saved total and undisclosed difference honestly, while never creating a new award.
+- Reset the flap when launching a paid spin; after settlement show the new receipt even on zero. Hide it for a running side mode, and restore the last paid receipt or none after save/reload without changing save shape or wallet.
+- Code review holdbacks: refuse saved records with unsafe malformed receipt or invalid tier rather than crashing mid-boot; never let Spin replace a committed result after presentation throws; browsers without a real one-writer lease can play without saving. Preserve V9 exact money and base RNG.
+- Tests: partial 4.38 / 5, zero credit clover, Jackpot + independent meter, huge exact return, legacy, corrupt paid record, exception guard. Desktop Chrome: open/close live flap on known partial fixture, check log/backend invariance and one ordinary spin; reload and open the flap again.

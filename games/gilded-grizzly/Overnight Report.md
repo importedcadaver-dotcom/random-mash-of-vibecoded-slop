@@ -1,0 +1,40 @@
+# Gilded Grizzly V20 · Overnight Report
+
+**Desktop staging accepted. Live V9 was not deployed over or changed.** Base: verified V9, `e218b9b`. This ZIP supersedes the prior V20 staging ZIPs. Start the ZIP with `Launch-Windows.cmd` (Python 3 required), or use the desktop staging cabinet. Everything remains fictional play credits; no payments or real prizes.
+
+## Exact results
+
+**115 automated tests passed, 0 failed.** Diff check passed. Classic engine, exact-number code and Honey Run scoring are byte-for-byte identical to V9. The desktop Chrome checks below used an isolated QA save or discarded practice copy; they did not touch the owner’s save.
+
+| Checklist | Verified in desktop staging |
+|---|---|
+| **V9–V10: Cabinet and baseline** | Same single 5×3 cabinet, Button’s cave, immediate Spin, original sights and sounds. Mouse and keyboard; Pull and committed-reel brakes. Ordinary outcomes use short, honest Returned/Spent/Net; large events retain the full treatment. Desktop staging rendered at 1,348 CSS px without horizontal overflow. |
+| **V11 / V18 / V20: Button voice and continuity** | 345 distinct new authored lines across 87 keyed pools; route and no-early-repeat audit for every pool. Browser: vape in progress hid the honey prompt, a tap answered without cutting off the held prop, a subsequent refusal was remembered after reload. Staged ordinary play and rapid input exercised the quieter outcome captions. Honey cues wait until settlement and active dialogue clear; refused, skipped, and deferred offers stay distinct. |
+| **V12: The older cub** | Four misses put the older cub in the warm spot and Button by the root; a paying shape yielded one portion, feeding let Button keep the den. Same cabinet controls, no stake, no ordinary honey spend, no Bear Bucks or Honey Run change. Yield loses the spot; unanswered invitations leave Spin active. Natural-arrival rehearsal traversed the real gate; real departure timer restored access to the den. Winning pending roll and once-only healing survived reload; reclaimed den and callback survived reload. |
+| **V13 / V16: Props and motions** | Shelf, position, drink, food, blanket and sitting routes audited against source. *All 17 motion sequences* completed in desktop Chrome, plus all 17 reduced-motion endpoints. 74 shipped raster images and 15 sounds decoded. Cup, blanket, motion and hold cues use matching original Button art. Final ordinary cabinet: 15 tiles, zero visible broken images, zero app-origin console errors; browser audio reported running. |
+| **V14: Brass latch** | Bought and subsequently fitted all six parts in turn in Chrome: Clover Press, Wild Valve, Super Reservoir, Double Press, Split Valve, Deep Reservoir. Exactly 6,200 credits charged from 50,000; swaps cost nothing. Verified receipt previews: clovers paid 0 credits and 2/3 drops with the corresponding level-one Press; dual Wild/Super paid 87.50 / 105 / 105 / 122.50 for Valve / Super / Split / Deep under the gallery's 2× fixture. Mini jackpot stayed 500.01; Deep Grand preview showed 101,225 including a separate 100,000 Grand award. Automated cases cover the real blueprint requirements, forced-board exclusion, exact bulk quotes, and stale quotes. |
+| **V15: Free Spins and Hold** | 112 Pawprint-counter/board combinations checked programmatically. Browser: first seven-Pawprint board yielded 19 spins remaining after the first roll; recovered single and triple extension fixtures preserved the bank across repeated reloads. Terminal bank and interrupted final roll both awarded 17.63 once (balance 1,017.63), with one receipt and no second credit on reload. Hold preserved the exact chosen tile through save/reopen/reload; a committed paying fixture credited 3.50 once. No ordinary streak or wallet debit from Hold. |
+| **V17: Returning creek scene** | Natural-return rehearsal entered through the real timer/visitor predicate, with twelve-minute eligibility and persistent cooldown tested. On desktop: hide the original stone behind bedding, admit where it is and retrieve exactly one object, or let the visitor leave while it stays hidden. Separate guarded tussle: move the stone to resolve, or let the natural timeout end the tussle. Ordinary Spin stayed available. This is not the den takeover. |
+| **V19: Integrity and input** | Tested read-only second tab plus active-tab handoff in Chrome; corrupt paid snapshot stayed protected and original text was available. Five feed→Spin stress cycles: ten feed clicks, five paid receipts, 25 credits staked, no extra roll despite repeat shortcut presses. Exact **4.38 on 5**, **5 on 5**, **0 on 5** respectively kept **1.25×**, kept **1.25×**, reset to **1×** through repeated reloads. A 152-digit Grand return retained all digits in Exact Totals and abbreviated to 1.25e+151 on the deck, unchanged on reload. |
+
+Rare arrival thresholds were fast-forwarded in disposable practice, not achieved by changing the clock or statistics on a normal cabinet. The original “another cabinet/game” pitches were superseded; they are not part of this package. Optional QA source sits outside the shipped web root; generated test pages and fixture saves are not shipped in the playable directory.
+
+## Quick checks when you open it
+- **Fight:** Cheats → Practice den fight · winning shape / four blanks.
+- **Creek:** Cheats → Enter practice copy → Rehearse a naturally timed creek return; **Advance the creek visit’s natural timer** is available for the expiry path.
+- **Workshop:** Cheats → Practice the workshop, then choose a fixed receipt or open the latch.
+
+## V21 — The brass refit
+Carries the brass, dark walnut and amber fittings through the board header, buttons, den actions, paytable, guide and workshop. Original bear and habitat art unchanged. Desktop Chrome at 1,348 CSS px: full Spin control ends at y≈919 on the 936 px viewport; 15 tiles, no overflow. Same lever plays and shows rolling→settled pipe state. Warm cabinet dialog and guide verified after refresh. **116 tests passed.**
+
+## V22 — The brass receipt flap and code review
+A collapsed, read-only exact breakdown beside the usual receipt: pattern, part, Honey Run, separate Grand/meter, stake, net and Clover food. Desktop Chrome verified 3.50 + 0.88 = 4.38 on a stake of 5, identical after reload, and the flap shuts when the next spin commits. Untested platforms without the one-writer lock can play without saving, so a fallback tab cannot overwrite another. Malformed receipts and meter tiers are protected from startup corruption; a stopped paid presentation recovers the committed result instead of letting a second input replace it. **120 tests passed.**
+
+## V23 — Button’s dry corner
+The same blanket now takes twelve foreground seconds to dry on its ledge, even while you play. It stays wet through early taps and retains its remaining time through reload; no offline drying or spend. Three tiny Button cue groups, wet cloth tint and dry amber cue. Desktop Chrome exercised all stages, including a reload while wet, and returned the same blanket to the nest with the original 1,000 credits intact. **121 tests passed.** Live V9 untouched.
+
+## Code review summary
+- **High, committed-result safety (fixed):** a presentation failure after commit could make ordinary Spin available with a still-pending result. The next input cannot replace it, and an interrupted presentation settles that exact committed result.
+- **High, receipt validation on restore (fixed):** malformed history, amount fields, or a meter tier outside the table could break startup/recovery. Such saves now enter a protected unsaved view and keep the original text recoverable.
+- **Medium, split writers (fixed):** a platform without a working Web Locks lease previously wrote using a non-atomic compare/set. On that platform play is now explicitly unsaved; supported browser sessions retain one active writer and a stale-write check.
+- Normal-path Free Spins/Hold committed-credit flow reviewed independently; no additional double-settlement found. Run `npm test` to reproduce unit/fixture evidence.
